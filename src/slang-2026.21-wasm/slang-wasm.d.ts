@@ -201,13 +201,27 @@ export interface ClassHandle {
   [Symbol.dispose](): void;
   clone(): this;
 }
+export type CompilerOptionValue = { kind: number; intValue0?: number; intValue1?: number; stringValue0?: string; stringValue1?: string };
+
+export type CompilerOptionEntry = { name: number; value: CompilerOptionValue };
+
+export type PreprocessorMacroDesc = { name: string; value?: string };
+
+export type TargetDesc = { format: number; profile?: number; flags?: number; floatingPointMode?: number; lineDirectiveMode?: number; forceGLSLScalarBufferLayout?: boolean; compilerOptionEntries?: CompilerOptionEntry[] };
+
+export type SessionDesc = { targets?: TargetDesc[]; defaultMatrixLayoutMode?: number; searchPaths?: string[]; preprocessorMacros?: PreprocessorMacroDesc[]; compilerOptionEntries?: CompilerOptionEntry[] };
+
+export type SessionDescOrTarget = SessionDesc | number;
+
 export interface GlobalSession extends ClassHandle {
+  findProfile(_0: EmbindString): number;
   getBuiltinModuleSource(_0: EmbindString): string;
-  createSession(_0: number): Session | null;
+  createSession(_0: SessionDescOrTarget): Session | null;
 }
 
 export interface Session extends ClassHandle {
   loadModuleFromSource(_0: EmbindString, _1: EmbindString, _2: EmbindString): any;
+  loadModuleFromIRBlob(_0: EmbindString, _1: EmbindString, _2: any): any;
   createCompositeComponentType(_0: any): any;
 }
 
@@ -339,6 +353,7 @@ export interface BindingTypeValue<T extends number> {
 export type BindingType = BindingTypeValue<0>|BindingTypeValue<2>|BindingTypeValue<3>|BindingTypeValue<262>|BindingTypeValue<261>|BindingTypeValue<258>;
 
 export interface Module extends ComponentType {
+  serialize(): any;
   findEntryPointByName(_0: EmbindString): any;
   findAndCheckEntryPoint(_0: EmbindString, _1: number): any;
   getDefinedEntryPoint(_0: number): any;
